@@ -1,8 +1,8 @@
 [package]
-name = "whatsapp_clear_cache"
+name = "whatsapp-cache-cleaner"
 version = "1.0.0"
 edition = "2021"
-description = "Portable Windows desktop app to safely clear WhatsApp media and WebView2 caches"
+description = "Windows desktop app to safely clear WhatsApp media and WebView2 caches"
 license = "MIT"
 
 [dependencies]

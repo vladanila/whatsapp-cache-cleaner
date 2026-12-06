@@ -191,6 +191,7 @@ mod tests {
         assert!(is_whatsapp_exe("whatsappbeta.exe"));
         assert!(is_whatsapp_exe("whatsappdesktop.exe"));
         assert!(!is_whatsapp_exe("whatsapp_clear_cache.exe"));
+        assert!(!is_whatsapp_exe("whatsapp-cache-cleaner.exe"));
         assert!(!is_whatsapp_exe("whatsapp_cache_cleaner.exe"));
         assert!(!is_whatsapp_exe("msedgewebview2.exe"));
     }

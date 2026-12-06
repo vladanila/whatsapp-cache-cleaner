@@ -2277,7 +2277,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "whatsapp_clear_cache"
+name = "whatsapp-cache-cleaner"
 version = "1.0.0"
 dependencies = [
  "eframe",
