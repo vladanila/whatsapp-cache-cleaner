@@ -4,11 +4,11 @@ A fast, lightweight **Windows Desktop App** built with Rust (plus companion batc
 
 ---
 
-## ⬇️ Downloads
+## Downloads
 
 Download the latest standalone Windows executable (**no installation required**):
 
-👉 **[Download Latest Release (`whatsapp-cache-cleaner.exe`)](https://github.com/vladanila/whatsapp-cache-cleaner/releases/latest)**
+**[Download Latest Release (`whatsapp-cache-cleaner.exe`)](https://github.com/vladanila/whatsapp-cache-cleaner/releases/latest)**
 
 ### Quick Setup
 1. Download **`whatsapp-cache-cleaner.exe`** from the [Releases page](https://github.com/vladanila/whatsapp-cache-cleaner/releases/latest).
@@ -18,7 +18,7 @@ Download the latest standalone Windows executable (**no installation required**)
 
 ---
 
-## 🖥️ Desktop App Features
+## Desktop App Features
 
 - **Minimal Monochrome UI**: Clean black, gray, and white interface using bundled **DM Sans** fonts.
 - **Simple Two-Toggle Control**: Clear **Downloaded Media** (photos, videos, and files cached from chats) and/or **App & Web Cache** (temporary previews, scripts, and logs), with an optional **Details** view to inspect individual folder sizes and file counts.
@@ -37,22 +37,22 @@ The compiled binary is written to `target\release\whatsapp-cache-cleaner.exe`.
 
 ---
 
-## 🔒 Safe Session Guarantee
+## Safe Session Guarantee
 
 **Will this log me out of WhatsApp?**  
 **No.** Only temporary cache directories are removed. Critical account and message files are **never** touched:
 
 | Component | Path | Status |
 | :--- | :--- | :--- |
-| **Login Session & Auth** | `LocalState\session.db*` | 🛡️ **Protected** |
-| **Local Storage & Sync** | `LocalState\genericStorage.db*` | 🛡️ **Protected** |
-| **Contact Records** | `LocalState\contacts*.db*` | 🛡️ **Protected** |
-| **Application Settings** | `Settings\settings.dat`, `nativeSettings.db*` | 🛡️ **Protected** |
-| **Browser Storage & Cookies** | `EBWebView\Default\Local Storage`, `IndexedDB`, `Network` | 🛡️ **Protected** |
+| **Login Session & Auth** | `LocalState\session.db*` | **Protected** |
+| **Local Storage & Sync** | `LocalState\genericStorage.db*` | **Protected** |
+| **Contact Records** | `LocalState\contacts*.db*` | **Protected** |
+| **Application Settings** | `Settings\settings.dat`, `nativeSettings.db*` | **Protected** |
+| **Browser Storage & Cookies** | `EBWebView\Default\Local Storage`, `IndexedDB`, `Network` | **Protected** |
 
 ---
 
-## 📁 What Gets Cleaned?
+## What Gets Cleaned?
 
 ### 1. Downloaded Media (`LocalState\sessions\*\transfers`)
 Photos, videos, audio clips, and documents viewed or downloaded in chats are staged locally in `transfers`. Clearing them reclaims gigabytes of space while keeping chat messages intact *(media can be re-downloaded in WhatsApp if needed later)*.
@@ -67,7 +67,7 @@ Photos, videos, audio clips, and documents viewed or downloaded in chats are sta
 
 ---
 
-## ⚡ Automation (Windows Task Scheduler)
+## Automation (Windows Task Scheduler)
 
 You can schedule automatic silent cleanups using either `whatsapp-cache-cleaner.exe` or `clear_whatsapp_cache.bat` with `/silent`:
 
@@ -82,7 +82,7 @@ Supported flags:
 
 ---
 
-## 🚀 Batch Script Fallback
+## Batch Script Fallback
 
 Prefer scripts over the GUI executable? Two standalone Windows batch scripts are also included:
 - **`clear_whatsapp_cache.bat`**: Interactive menu, storage analyzer (`/analyze`), and CLI automation switches (`/all`, `/media`, `/app`, `/silent`).
@@ -90,7 +90,7 @@ Prefer scripts over the GUI executable? Two standalone Windows batch scripts are
 
 ---
 
-## 📦 Repository Structure
+## Repository Structure
 
 - **`src/` & `Cargo.toml`**: Native Rust desktop app (`whatsapp-cache-cleaner.exe`).
 - **`assets/fonts/`**: Embedded static **DM Sans** font family files.
