@@ -1,24 +1,36 @@
 # WhatsApp Cache Cleaner for Windows PC
 
-A safe, fast, and lightweight tool to clear WhatsApp's cache and downloaded media build-up on Windows without logging you out of your account.
+A native **Rust Desktop App** (plus companion Windows batch scripts) to safely clear WhatsApp's cache and downloaded media build-up on Windows without logging you out of your account.
 
 ---
 
-## Quick Start
+## 🖥️ Desktop App (Rust)
 
-1. Double-click **`clear_whatsapp_cache.bat`**.
-2. If WhatsApp is currently open, the script will prompt you to close it to unlock cache files.
-3. Select an option from the menu:
-   - **`[1] Full Clean (Recommended)`**: Purges both downloaded media transfers and WebView2 application caches.
-   - **`[2] Media Cache Only`**: Purges only downloaded media transfers (photos, videos, audio received/viewed).
-   - **`[3] App & Web Cache Only`**: Purges WebView2 HTTP caches, compiled scripts, and GPU shader files only.
-   - **`[4] Detailed Storage Breakdown`**: Shows a line-by-line inspection of cache folders and their sizes.
-   - **`[5] Exit`**
-4. Review the space reclaimed summary and optionally relaunch WhatsApp with a single keystroke.
+A standalone Windows GUI application built with Rust (`eframe`/`egui`) using the **DM Sans** font on a black, gray, and white interface.
+
+### Features
+- **Single Executable**: `whatsapp_clear_cache.exe` embeds DM Sans directly and links only built-in Windows system DLLs.
+- **Simple Two-Toggle Control**: Choose **Downloaded Media** and/or **App & Web Cache**, with an optional **Details** view to inspect individual folder sizes and file counts.
+- **Safe Process Control**: Detects running `WhatsApp` and WhatsApp-owned WebView2 child processes natively via Win32 APIs and safely closes them before clearing locked cache files.
+- **Headless Automation**: Also supports `/silent`, `/all`, `/media`, and `/app` command-line flags for Task Scheduler.
+
+### Building & Running
+```powershell
+cargo build --release
+```
+The compiled executable is output to `target\release\whatsapp_clear_cache.exe`.
 
 ---
 
-## Safe Session Guarantee
+## 🚀 Batch Script Fallback
+
+1. Double-click **`clear_whatsapp_cache.bat`** (or **`clear_whatsapp_cache_simple.bat`** for pure CMD).
+2. If WhatsApp is currently open, the script prompts to close it to unlock cache files.
+3. Choose Full Clean, Media Cache Only, App & Web Cache Only, or Detailed Storage Breakdown.
+
+---
+
+## 🔒 Safe Session Guarantee
 
 **Will this log me out of WhatsApp?**  
 **No.** The script strictly isolates and removes temporary cache files. The following critical files and directories are **NEVER** modified or deleted:
@@ -35,7 +47,7 @@ Your account remains paired, and your chat history, contacts, and settings stay 
 
 ---
 
-## What Gets Cleaned?
+## 📁 What Gets Cleaned?
 
 ### 1. Downloaded Media Transfers (`LocalState\sessions\*\transfers`)
 When you view, open, or download media files in chats (photos, high-res pictures, videos, audio notes, documents), WhatsApp saves cached copies in `transfers`. Over weeks and months of heavy usage, this folder frequently expands to several gigabytes. Deleting this cache frees up this storage. *(If you ever need an old media file again in WhatsApp, you can re-download it from your chat).*
@@ -50,7 +62,7 @@ When you view, open, or download media files in chats (photos, high-res pictures
 
 ---
 
-## Command-Line Usage (Automation & Shortcuts)
+## ⚡ Command-Line Usage (Automation & Shortcuts)
 
 You can pass command-line arguments to `clear_whatsapp_cache.bat` for quick actions or scheduled tasks:
 
@@ -83,8 +95,9 @@ clear_whatsapp_cache.bat /silent
 
 ---
 
-## Files in this Repository
+## 📦 Files in this Repository
 
-- **`clear_whatsapp_cache.bat`** *(Recommended)*: Interactive batch script with detailed space analysis, colorized output, safety checks, menu options, and command-line switches.
-- **`clear_whatsapp_cache_simple.bat`**: Minimal pure CMD batch file using standard Windows command prompt syntax without PowerShell commands.
-- **`README.md`**: Complete documentation and usage guide.
+- **`src/` & `Cargo.toml`**: Native Rust desktop application (`whatsapp_clear_cache.exe`) with bundled **DM Sans** fonts (`assets/fonts/`).
+- **`clear_whatsapp_cache.bat`**: Interactive PowerShell/Batch script with space analysis and CLI flags.
+- **`clear_whatsapp_cache_simple.bat`**: Minimal pure CMD batch script fallback.
+- **`README.md`**: Documentation and usage guide.
