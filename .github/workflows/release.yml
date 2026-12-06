@@ -1,0 +1,34 @@
+name: Build and Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run unit tests
+        run: cargo test --locked
+
+      - name: Build release executable
+        run: cargo build --release --locked
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $exe = "target/release/whatsapp-cache-cleaner.exe"
+          if (-not (Test-Path $exe)) {
+            throw "Release binary not found at $exe"
+          }
+          gh release create "${{ github.ref_name }}" "$exe" `
+            --title "WhatsApp Cache Cleaner ${{ github.ref_name }}" `
+            --generate-notes
